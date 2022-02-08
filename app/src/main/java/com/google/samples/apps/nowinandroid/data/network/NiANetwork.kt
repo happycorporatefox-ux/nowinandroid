@@ -20,5 +20,7 @@ package com.google.samples.apps.nowinandroid.data.network
  * Interface representing network calls to the NIA backend
  */
 interface NiANetwork {
+    suspend fun getTopics(): List<NetworkTopic>
+
     suspend fun getNewsResources(): List<NetworkNewsResource>
 }
