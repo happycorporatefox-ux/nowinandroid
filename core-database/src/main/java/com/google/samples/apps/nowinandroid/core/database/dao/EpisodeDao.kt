@@ -19,8 +19,9 @@ package com.google.samples.apps.nowinandroid.core.database.dao
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import com.google.samples.apps.nowinandroid.core.database.model.EpisodeEntity
+import com.google.samples.apps.nowinandroid.core.database.model.PopulatedEpisode
 import com.google.samples.apps.nowinandroid.core.model.data.Episode
-import com.google.samples.apps.nowinandroid.core.model.entities.EpisodeEntity
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -29,7 +30,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface EpisodeDao {
     @Query(value = "SELECT * FROM episodes")
-    fun getEpisodesStream(): Flow<List<Episode>>
+    fun getEpisodesStream(): Flow<List<PopulatedEpisode>>
 
     @Insert
     suspend fun saveEpisodeEntities(entities: List<EpisodeEntity>)
