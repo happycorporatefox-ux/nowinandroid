@@ -23,5 +23,4 @@ fun NetworkTopic.asEntity() = TopicEntity(
     id = id,
     name = name,
     description = description,
-    followed = followed
 )
