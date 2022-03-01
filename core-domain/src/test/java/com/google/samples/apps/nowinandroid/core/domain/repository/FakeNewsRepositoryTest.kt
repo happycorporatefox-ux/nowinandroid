@@ -17,7 +17,7 @@
 package com.google.samples.apps.nowinandroid.core.domain.repository
 
 import com.google.samples.apps.nowinandroid.core.domain.repository.fake.FakeNewsRepository
-import com.google.samples.apps.nowinandroid.core.network.DefaultNiaDispatchers
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.serialization.json.Json
 import org.junit.Before
 
@@ -25,11 +25,12 @@ class FakeNewsRepositoryTest {
 
     private lateinit var subject: FakeNewsRepository
 
+    private val testDispatcher = StandardTestDispatcher()
+
     @Before
     fun setup() {
         subject = FakeNewsRepository(
-            // TODO: Create test-specific NiaDispatchers
-            dispatchers = DefaultNiaDispatchers(),
+            ioDispatcher = testDispatcher,
             networkJson = Json { ignoreUnknownKeys = true }
         )
     }
