@@ -19,7 +19,7 @@ package com.google.samples.apps.nowinandroid.core.domain.testdoubles
 import com.google.samples.apps.nowinandroid.core.database.dao.TopicDao
 import com.google.samples.apps.nowinandroid.core.database.model.TopicEntity
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
 /**
@@ -27,25 +27,33 @@ import kotlinx.coroutines.flow.map
  */
 class TestTopicDao : TopicDao {
 
-    private var entities = listOf(
-        TopicEntity(
-            id = 1,
-            name = "Topic",
-            shortDescription = "short description",
-            longDescription = "long description",
-            url = "URL",
-            imageUrl = "image URL",
+    private var entitiesStateFlow = MutableStateFlow(
+        listOf(
+            TopicEntity(
+                id = 1,
+                name = "Topic",
+                shortDescription = "short description",
+                longDescription = "long description",
+                url = "URL",
+                imageUrl = "image URL",
+            )
         )
     )
 
     override fun getTopicEntitiesStream(): Flow<List<TopicEntity>> =
-        flowOf(entities)
+        entitiesStateFlow
 
     override fun getTopicEntitiesStream(ids: Set<Int>): Flow<List<TopicEntity>> =
         getTopicEntitiesStream()
             .map { topics -> topics.filter { it.id in ids } }
 
-    override suspend fun saveTopics(entities: List<TopicEntity>) {
-        this.entities = entities
+    override suspend fun insertOrIgnoreTopics(topicEntities: List<TopicEntity>): List<Long> {
+        entitiesStateFlow.value = topicEntities
+        // Assume no conflicts on insert
+        return topicEntities.map { it.id.toLong() }
+    }
+
+    override suspend fun updateTopics(entities: List<TopicEntity>) {
+        throw NotImplementedError("Unused in tests")
     }
 }
