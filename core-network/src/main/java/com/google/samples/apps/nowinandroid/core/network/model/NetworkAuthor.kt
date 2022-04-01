@@ -27,4 +27,6 @@ data class NetworkAuthor(
     val id: Int,
     val name: String,
     val imageUrl: String,
+    val twitter: String,
+    val mediumPage: String,
 )
