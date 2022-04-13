@@ -16,13 +16,14 @@
 
 package com.google.samples.apps.nowinandroid.core.domain.repository
 
+import com.google.samples.apps.nowinandroid.core.domain.Syncable
 import com.google.samples.apps.nowinandroid.core.model.data.NewsResource
 import kotlinx.coroutines.flow.Flow
 
 /**
  * Data layer implementation for [NewsResource]
  */
-interface NewsRepository {
+interface NewsRepository : Syncable {
     /**
      * Returns available news resources as a stream.
      */
@@ -35,10 +36,4 @@ interface NewsRepository {
         filterAuthorIds: Set<Int> = emptySet(),
         filterTopicIds: Set<Int> = emptySet(),
     ): Flow<List<NewsResource>>
-
-    /**
-     * Synchronizes the local database in backing the repository with the network.
-     * Returns if the sync was successful or not.
-     */
-    suspend fun sync(): Boolean
 }
