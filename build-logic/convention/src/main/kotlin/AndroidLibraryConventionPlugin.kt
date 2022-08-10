@@ -14,6 +14,7 @@
  *   limitations under the License.
  */
 
+import com.android.build.api.variant.AndroidComponentsExtension
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import com.android.build.gradle.LibraryExtension
 import com.google.samples.apps.nowinandroid.configureFlavors
@@ -43,13 +44,11 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 configurePrintApksTask(this)
             }
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
-            dependencies {
-                configurations.configureEach {
-                    resolutionStrategy {
-                        force(libs.findLibrary("junit4").get())
-                        // Temporary workaround for https://issuetracker.google.com/174733673
-                        force("org.objenesis:objenesis:2.6")
-                    }
+            configurations.configureEach {
+                resolutionStrategy {
+                    force(libs.findLibrary("junit4").get())
+                    // Temporary workaround for https://issuetracker.google.com/174733673
+                    force("org.objenesis:objenesis:2.6")
                 }
             }
         }
