@@ -28,15 +28,15 @@ object IntToStringIdsMigration : DataMigration<UserPreferences> {
     override suspend fun migrate(currentData: UserPreferences): UserPreferences =
         currentData.copy {
             // Migrate topic ids
-            followedTopicIds.clear()
-            followedTopicIds.addAll(
+            deprecatedFollowedTopicIds.clear()
+            deprecatedFollowedTopicIds.addAll(
                 currentData.deprecatedIntFollowedTopicIdsList.map(Int::toString)
             )
             deprecatedIntFollowedTopicIds.clear()
 
             // Migrate author ids
-            followedAuthorIds.clear()
-            followedAuthorIds.addAll(
+            deprecatedFollowedAuthorIds.clear()
+            deprecatedFollowedAuthorIds.addAll(
                 currentData.deprecatedIntFollowedAuthorIdsList.map(Int::toString)
             )
             deprecatedIntFollowedAuthorIds.clear()
