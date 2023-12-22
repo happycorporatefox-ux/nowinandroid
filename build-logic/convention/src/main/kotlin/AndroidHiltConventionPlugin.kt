@@ -14,25 +14,14 @@
  *   limitations under the License.
  */
 
-import com.google.samples.apps.nowinandroid.libs
-import org.gradle.api.Plugin
-import org.gradle.api.Project
-import org.gradle.kotlin.dsl.dependencies
+import org.gradle.api.artifacts.VersionCatalog
+import org.gradle.kotlin.dsl.DependencyHandlerScope
 
-class AndroidHiltConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) {
-        with(target) {
-            with(pluginManager) {
-                apply("com.google.devtools.ksp")
-                apply("dagger.hilt.android.plugin")
-            }
-
-            dependencies {
-                "implementation"(libs.findLibrary("hilt.android").get())
-                "ksp"(libs.findLibrary("hilt.compiler").get())
-            }
-
-        }
+class AndroidHiltConventionPlugin : HiltConventionPlugin() {
+    override val basePluginId = "dagger.hilt.android.plugin"
+    override fun DependencyHandlerScope.additionalDependencies(libs: VersionCatalog) {
+        "implementation"(libs.findLibrary("hilt.android").get())
+        "kspAndroidTest"(libs.findLibrary("hilt.compiler").get())
+        "kspTest"(libs.findLibrary("hilt.compiler").get())
     }
-
 }
